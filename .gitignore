@@ -1,0 +1,18 @@
+# Calibration data (generated, may contain device-specific values)
+calibration_data/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# Virtual environments
+venv/
+.venv/
+env/

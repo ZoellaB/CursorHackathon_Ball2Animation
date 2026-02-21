@@ -1,0 +1,15 @@
+[Unit]
+Description=MediaMTX RTSP Camera Server
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+User=root
+WorkingDirectory=/opt/mediamtx
+ExecStart=/opt/mediamtx/mediamtx /opt/mediamtx/mediamtx.yml
+Restart=on-failure
+RestartSec=3
+SupplementaryGroups=video
+
+[Install]
+WantedBy=multi-user.target

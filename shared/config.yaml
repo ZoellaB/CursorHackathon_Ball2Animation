@@ -1,0 +1,46 @@
+# Shared configuration for Ball Tracking to Animated Character Pipeline
+# Used by Concern 1 (streaming), Concern 2 (triangulation), Concern 3 (animation)
+
+# Raspberry Pi camera nodes
+cameras:
+  - id: 1
+    ip: 192.168.1.11
+    hostname: pi-cam-1
+  - id: 2
+    ip: 192.168.1.12
+    hostname: pi-cam-2
+  - id: 3
+    ip: 192.168.1.13
+    hostname: pi-cam-3
+  - id: 4
+    ip: 192.168.1.14
+    hostname: pi-cam-4
+
+# RTSP streaming
+rtsp:
+  port: 8554
+  path: cam
+  # Full URL: rtsp://<ip>:8554/cam
+
+# Stream format (1280x720, 30fps per PLAN_00_MASTER)
+stream:
+  width: 1280
+  height: 720
+  fps: 30
+  bitrate: 2000000  # 2 Mbps
+
+# Central server (triangulation + animation)
+central_server:
+  ip: 192.168.1.100
+
+# Calibration paths (populated by Concern 2)
+calibration:
+  intrinsics_dir: calibration/intrinsics
+  extrinsics_dir: calibration/extrinsics
+  charuco_board: calibration/charuco_board.yaml
+
+# ZeroMQ / WebSocket (Interface B: Triangulation → Animation)
+position_broadcast:
+  protocol: zeromq  # or websocket
+  port: 5555
+  topic: ball_position

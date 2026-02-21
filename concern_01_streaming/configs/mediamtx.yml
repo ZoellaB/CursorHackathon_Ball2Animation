@@ -1,0 +1,47 @@
+###############################################
+# MediaMTX Configuration for RPi Camera Node
+###############################################
+
+# Logging
+logLevel: info
+logDestinations: [stdout]
+
+# RTSP server
+rtsp: true
+rtspAddress: :8554
+rtspTransports: [tcp]  # TCP for reliability, avoids UDP packet loss
+
+# Disable protocols we don't need
+rtmp: false
+hls: false
+webrtc: false
+srt: false
+
+# Authentication (optional but recommended)
+authMethod: internal
+authInternalUsers:
+  - user: viewer
+    pass: "${VIEWER_PASSWORD}"
+    permissions:
+      - action: read
+        path: "cam"
+  - user: any
+    pass: ""
+    permissions:
+      - action: read
+        path: "cam"
+
+# Camera path
+paths:
+  cam:
+    source: rpiCamera
+    sourceOnDemand: false          # Always stream, don't wait for viewer
+    rpiCameraWidth: 1280
+    rpiCameraHeight: 720
+    rpiCameraFPS: 30
+    rpiCameraBitrate: 2000000      # 2 Mbps — good balance
+    rpiCameraCodec: hardwareH264
+    rpiCameraIDRPeriod: 30         # Keyframe every 30 frames (1 sec)
+    # Adjust per physical mount:
+    # rpiCameraVFlip: true
+    # rpiCameraHFlip: true
